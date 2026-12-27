@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  # The pi32v2 LLVM toolchain release (jvitkauskas/pi32v2-llvm) that rustc is built on: its sources for rustc's
+  # The pi32v2 LLVM toolchain release (tidelands/pi32v2-llvm) that rustc is built on: its sources for rustc's
   # code generator, and its package to link the checks' pi32v2 programs with
   PI32V2_LLVM_RELEASE: pi32v2-23.1.8-5
 
@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: jvitkauskas/pi32v2-llvm
+          repository: tidelands/pi32v2-llvm
           ref: ${{ env.PI32V2_LLVM_RELEASE }}
           path: llvm-project
           persist-credentials: false
@@ -68,7 +68,7 @@ jobs:
           name=pi32v2-llvm-${PI32V2_LLVM_RELEASE#pi32v2-}-${{ matrix.platform }}
           asset=$name.${{ runner.os == 'Windows' && 'zip' || 'tar.xz' }}
           cd "$RUNNER_TEMP"
-          gh release download "$PI32V2_LLVM_RELEASE" -R jvitkauskas/pi32v2-llvm -p "$asset" -p SHA256SUMS
+          gh release download "$PI32V2_LLVM_RELEASE" -R tidelands/pi32v2-llvm -p "$asset" -p SHA256SUMS
           python - "$asset" <<'EOF'
           import hashlib, shutil, sys
           asset = sys.argv[1]
